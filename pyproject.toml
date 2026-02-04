@@ -1,0 +1,28 @@
+[project]
+name = "chaigent"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "chainlit>=2.9.6",
+    "google-adk>=1.23.0",
+    "google-cloud-firestore>=2.23.0",
+    "python-json-logger>=4.0.0",
+    "sqlalchemy>=2.0.46",
+    "asyncpg>=0.31.0",
+    "greenlet>=3.3.1",
+]
+
+[dependency-groups]
+dev = ["pre-commit>=4.5.1", "ruff>=0.14.14", "rust-just>=1.46.0", "ty>=0.0.14"]
+
+[tool.ruff]
+fix = true
+line-length = 100
+
+[tool.uv.build-backend]
+module-name = "chaigent"
+module-root = ""
+
+[build-system]
+requires = ["uv_build>=0.9"]
+build-backend = "uv_build"

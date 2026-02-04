@@ -1,0 +1,20 @@
+services:
+  database:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: chaigent_user
+      POSTGRES_PASSWORD: chaigent_password
+      POSTGRES_DB: chaigent_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U chaigent_user -d chaigent_db" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  data:

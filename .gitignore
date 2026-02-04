@@ -1,0 +1,9 @@
+.adk/
+.venv/
+.ruff_cache/
+__pycache__/
+*.pyc
+
+.env
+engine.env
+run.env.yaml
